@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 任务页面（原型图V3适老化设计）
+     1. 标题栏固定顶部不滚动
+     2. 底部按钮高度缩小字体加大
+     3. 待完成页面逻辑优化 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:orientation="vertical">
+
+    <!-- ===== 固定标题栏（不随内容滚动） ===== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:paddingTop="8dp"
+        android:paddingEnd="21dp"
+        android:paddingBottom="4dp">
+
+        <!-- 返回按钮：图标居中，paddingEnd 扩大点击区域 -->
+        <TextView
+            android:id="@+id/btnBack"
+            android:layout_width="64dp"
+            android:layout_height="48dp"
+            android:gravity="center"
+            android:paddingEnd="0dp"
+            android:text="\ue6bd"
+            android:fontFamily="@font/iconfont"
+            android:textColor="@color/text_primary"
+            android:textSize="28sp" />
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:textColor="@color/text_secondary"
+            android:textSize="20sp" />
+
+        <TextView
+            android:id="@+id/tvPageNum"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:minWidth="37dp"
+            android:gravity="end" />
+
+    </LinearLayout>
+
+    <!-- ===== 可滚动内容区（标题和按钮之间） ===== -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ScrollView
+            android:id="@+id/scrollView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scrollbars="none"
+            android:clipToPadding="false">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="21dp"
+                android:paddingEnd="21dp"
+                android:paddingBottom="8dp">
+
+                <!-- ===== 任务内容区 ===== -->
+                <LinearLayout
+                    android:id="@+id/taskContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <!-- 任务名称（34sp） -->
+                    <TextView
+                        android:id="@+id/tvTaskName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_primary"
+                        android:textSize="34sp"
+                        android:textStyle="bold"
+                        android:lineSpacingMultiplier="1.2"
+                        android:layout_marginBottom="13dp" />
+
+                    <!-- 地点（蓝色，24sp） -->
+                    <TextView
+                        android:id="@+id/tvPosition"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/primary"
+                        android:textSize="28sp"
+                        android:layout_marginBottom="8dp"
+                        android:visibility="gone" />
+
+                    <!-- 时间信息（22sp） -->
+                    <TextView
+                        android:id="@+id/tvTimeInfo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="30sp"
+                        android:lineSpacingMultiplier="1.5"
+                        android:layout_marginBottom="8dp"
+                        android:visibility="gone" />
+
+                    <!-- 积分（橙色，26sp） -->
+                    <TextView
+                        android:id="@+id/tvPoints"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/warning"
+                        android:textSize="30sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="8dp"
+                        android:visibility="gone" />
+
+                    <!-- 指引块1：去哪里（橙色，待打卡有场景时显示） -->
+                    <LinearLayout
+                        android:id="@+id/blockGoWhere"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_action_block_orange"
+                        android:orientation="vertical"
+                        android:padding="16dp"
+                        android:layout_marginBottom="8dp"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:id="@+id/tvGoWhereTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/warning"
+                            android:textSize="28sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="找到打卡点后再点下方按钮"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="24sp"
+                            android:layout_marginTop="5dp" />
+                    </LinearLayout>
+
+                    <!-- 无场景引导块（绿色，待打卡无场景时显示） -->
+                    <LinearLayout
+                        android:id="@+id/blockNoScene"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_action_block_green"
+                        android:orientation="vertical"
+                        android:padding="16dp"
+                        android:layout_marginBottom="8dp"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="无需前往指定地点"
+                            android:textColor="@color/success"
+                            android:textSize="28sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="确认已就位后，直接点击下方按钮"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="24sp"
+                            android:layout_marginTop="5dp" />
+                    </LinearLayout>
+
+                    <!-- 备注（备注:标签拼在内容文字前面） -->
+                    <TextView
+                        android:id="@+id/tvNote"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_note"
+                        android:padding="13dp"
+                        android:layout_marginBottom="11dp"
+                        android:textColor="@color/text_primary"
+                        android:textSize="22sp"
+                        android:visibility="gone" />
+
+                    <!-- 语音播放按钮（用户上报任务附带语音描述） -->
+                    <LinearLayout
+                        android:id="@+id/btnVoice"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:background="@drawable/bg_btn_voice"
+                        android:gravity="center_vertical"
+                        android:paddingStart="19dp"
+                        android:paddingEnd="19dp"
+                        android:layout_marginBottom="11dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:visibility="gone">
+
+                        <!-- 声波图标（播放中切换为暂停） -->
+                        <TextView
+                            android:id="@+id/tvVoiceIcon"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="🔊"
+                            android:textSize="26sp" />
+
+                        <!-- 语音标签 -->
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="语音描述"
+                            android:textColor="@color/warning"
+                            android:textSize="24sp"
+                            android:textStyle="bold"
+                            android:layout_marginStart="11dp" />
+
+                        <!-- 语音时长 -->
+                        <TextView
+                            android:id="@+id/tvVoiceDuration"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="22sp" />
+
+                    </LinearLayout>
+
+                    <!-- 图片展示区（用户上报任务附带图片，横向滚动） -->
+                    <HorizontalScrollView
+                        android:id="@+id/picScrollView"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:scrollbars="none"
+                        android:layout_marginBottom="11dp"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:id="@+id/picContainer"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal" />
+
+                    </HorizontalScrollView>
+
+                    <!-- 待完成：任务进行中信息 -->
+                    <LinearLayout
+                        android:id="@+id/blockInProgress"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingTop="8dp"
+                        android:visibility="gone">
+
+                        <!-- 打卡时间 -->
+                        <TextView
+                            android:id="@+id/tvCheckinTime"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="30sp"
+                            android:layout_marginBottom="13dp" />
+
+                        <!-- 绿色指引块：完成指引 -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_action_block_green"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="任务进行中"
+                                android:textColor="@color/success"
+                                android:textSize="28sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="完成工作后，点击下方按钮确认"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="24sp"
+                                android:layout_marginTop="5dp" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <!-- 巡检任务：场景打卡清单 -->
+                    <LinearLayout
+                        android:id="@+id/blockInspect"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingTop="8dp"
+                        android:visibility="gone">
+
+                        <!-- 打卡进度标题 -->
+                        <TextView
+                            android:id="@+id/tvInspectTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/text_primary"
+                            android:textSize="30sp"
+                            android:textStyle="bold"
+                            android:layout_marginBottom="11dp" />
+
+                        <!-- 场景清单（动态添加） -->
+                        <LinearLayout
+                            android:id="@+id/sceneList"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- 空状态 -->
+                <TextView
+                    android:id="@+id/tvEmpty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="暂无任务"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="28sp"
+                    android:paddingTop="80dp"
+                    android:visibility="gone" />
+
+                <!-- Loading -->
+                <LinearLayout
+                    android:id="@+id/loadingWrap"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingTop="80dp"
+                    android:visibility="gone">
+
+                    <ProgressBar
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:indeterminateTint="@color/text_secondary" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="加载中"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="30sp"
+                        android:layout_marginTop="8dp" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- TTS 语音播报悬浮按钮：右侧垂直居中，64dp 触摸区 -->
+        <ImageView
+            android:id="@+id/btnTts"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_gravity="center_vertical|end"
+            android:layout_marginEnd="4dp"
+            android:padding="10dp"
+            android:src="@drawable/ic_speaker"
+            android:background="@drawable/bg_tts_button"
+            android:contentDescription="语音播报" />
+
+    </FrameLayout>
+
+    <!-- ===== 底部操作按钮（高度缩小，字体加大） ===== -->
+    <TextView
+        android:id="@+id/btnAction"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:textColor="@color/text_primary"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.12"
+        android:visibility="gone" />
+
+</LinearLayout>

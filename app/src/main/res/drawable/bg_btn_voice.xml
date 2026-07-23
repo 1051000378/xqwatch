@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 语音播放按钮：橙色半透明，和指引块风格统一 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#40FFB340" />
+            <corners android:radius="27dp" />
+            <stroke android:width="1dp" android:color="#80FFB340" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#30FFB340" />
+            <corners android:radius="27dp" />
+            <stroke android:width="1dp" android:color="#50FFB340" />
+        </shape>
+    </item>
+</selector>

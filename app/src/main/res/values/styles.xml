@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== ActionButton 基础样式 ===== -->
+    <style name="ActionButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/button_height</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">@dimen/text_button</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- 主色按钮（默认） -->
+    <style name="ActionButton.Primary">
+        <item name="android:background">@color/action_primary</item>
+    </style>
+
+    <!-- 成功按钮（确认/完成） -->
+    <style name="ActionButton.Success">
+        <item name="android:background">@color/success</item>
+    </style>
+
+    <!-- 危险按钮（取消/撤销） -->
+    <style name="ActionButton.Danger">
+        <item name="android:background">@color/error</item>
+    </style>
+
+    <!-- 警告按钮（抢单） -->
+    <style name="ActionButton.Warning">
+        <item name="android:background">@color/warning</item>
+    </style>
+
+    <!-- 灰色按钮（返回/次要操作） -->
+    <style name="ActionButton.Grey">
+        <item name="android:background">@color/grey_button</item>
+    </style>
+
+    <!-- 半宽按钮（两个并排时使用） -->
+    <style name="ActionButton.Half">
+        <item name="android:layout_width">@dimen/button_half_width</item>
+    </style>
+
+    <!-- ===== 设置页行样式 ===== -->
+
+    <!-- 设置页信息行容器 -->
+    <style name="ConfigRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingTop">13dp</item>
+        <item name="android:paddingBottom">13dp</item>
+    </style>
+
+    <!-- 设置页标签 放大→20sp -->
+    <style name="ConfigLabel">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+
+    <!-- 设置页值 放大→20sp -->
+    <style name="ConfigValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

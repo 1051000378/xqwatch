@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MainActivity 布局：NavBar 已移入各 Fragment 自行管理
+     只保留 NavHostFragment（主内容）和 dialog_container（全局弹窗层） -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    tools:context=".app.MainActivity">
+
+    <!-- Layer 1: 主内容区（NavHostFragment） -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/nav_host_fragment"
+        android:name="androidx.navigation.fragment.NavHostFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:defaultNavHost="true"
+        app:navGraph="@navigation/nav_main" />
+
+    <!-- Layer 2: 通知横幅（所有 Fragment 之上，MQTT 新任务时显示） -->
+    <com.xiaoqu.watch.ui.widget.NotificationBannerView
+        android:id="@+id/notificationBanner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top" />
+
+    <!-- Layer 3: 全局弹窗层（QuTipDialog / QuConfirmDialog 动态添加，默认隐藏） -->
+    <FrameLayout
+        android:id="@+id/dialog_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <!-- Layer 4: OTA 更新弹窗（最顶层，全屏覆盖，默认隐藏） -->
+    <com.xiaoqu.watch.ui.widget.UpdateDialogView
+        android:id="@+id/updateDialog"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+</FrameLayout>

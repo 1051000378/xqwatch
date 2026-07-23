@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- SafeArea 内边距（圆角屏防裁切） -->
+    <dimen name="safe_area_left">12dp</dimen>
+    <dimen name="safe_area_top">16dp</dimen>
+    <dimen name="safe_area_right">12dp</dimen>
+    <dimen name="safe_area_bottom">16dp</dimen>
+
+    <!-- NavBar -->
+    <dimen name="nav_bar_height">40dp</dimen>
+
+    <!-- 字体大小（适配 2.7×3.3 英寸小屏） -->
+    <dimen name="text_title">22sp</dimen>
+    <dimen name="text_body">18sp</dimen>
+    <dimen name="text_caption">15sp</dimen>
+    <dimen name="text_small">13sp</dimen>
+    <dimen name="text_button">20sp</dimen>
+    <dimen name="text_button_small">16sp</dimen>
+
+    <!-- 间距 -->
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">6dp</dimen>
+    <dimen name="spacing_md">10dp</dimen>
+    <dimen name="spacing_lg">14dp</dimen>
+    <dimen name="spacing_xl">20dp</dimen>
+
+    <!-- 圆角 -->
+    <dimen name="corner_radius_sm">4dp</dimen>
+    <dimen name="corner_radius_md">8dp</dimen>
+    <dimen name="corner_radius_lg">16dp</dimen>
+    <dimen name="corner_radius_button">8dp</dimen>
+
+    <!-- 按钮（旧版 156upx ≈ 50dp） -->
+    <dimen name="button_height">50dp</dimen>
+    <dimen name="button_half_width">120dp</dimen>
+
+    <!-- 触摸区域最小尺寸 -->
+    <dimen name="touch_min_size">44dp</dimen>
+
+    <!-- 图标 -->
+    <dimen name="icon_sm">18dp</dimen>
+    <dimen name="icon_md">26dp</dimen>
+    <dimen name="icon_lg">36dp</dimen>
+</resources>

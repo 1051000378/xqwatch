@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 语音按钮播放中状态：橙色更亮，表示活跃 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#60FFB340" />
+    <corners android:radius="27dp" />
+    <stroke android:width="2dp" android:color="#FFFFB340" />
+</shape>

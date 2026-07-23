@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- 全局背景 -->
+    <color name="background">#FF000000</color>
+
+    <!-- 主题色（对齐原型图 V3） -->
+    <color name="primary">#FF3B9EFF</color>
+    <color name="action_primary">#FF3B9EFF</color>
+
+    <!-- 状态色（对齐原型图 V3） -->
+    <color name="success">#FF4ADE80</color>
+    <color name="warning">#FFFFB340</color>
+    <color name="error">#FFFF6B6B</color>
+
+    <!-- 按钮色 -->
+    <color name="grey_button">#FF666666</color>
+
+    <!-- 文字色 -->
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#FFCCCCCC</color>
+    <color name="text_placeholder">#FF808080</color>
+    <color name="text_disabled">#FFC0C0C0</color>
+
+    <!-- 界面元素 -->
+    <color name="overlay">#66000000</color>
+    <color name="border">#FFC8C7CC</color>
+    <color name="card_background">#FF1A1A1A</color>
+    <color name="pressed">#FFF1F1F1</color>
+
+    <!-- 状态图标 -->
+    <color name="charge_green">#FF00FF00</color>
+    <color name="disconnect_red">#FF8B0000</color>
+</resources>

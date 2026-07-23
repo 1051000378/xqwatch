@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 底部按钮：绿色（确认打卡/确认完成） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#FF4ADE80" />
+    <corners android:bottomLeftRadius="59dp" android:bottomRightRadius="59dp" />
+</shape>

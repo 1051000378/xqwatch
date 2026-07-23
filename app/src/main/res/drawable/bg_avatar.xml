@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 设置页头像：蓝绿渐变圆形背景 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <gradient
+        android:startColor="#FF3B9EFF"
+        android:endColor="#FF64D2FF"
+        android:angle="135" />
+</shape>

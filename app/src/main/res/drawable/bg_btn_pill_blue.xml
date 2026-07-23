@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 药丸形蓝色渐变按钮（对应源码 #4CBAF1→#339AFB） -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <gradient android:startColor="#FF2B8AD4" android:endColor="#FF2780C8" android:angle="0" />
+            <corners android:radius="28dp" />
+        </shape>
+    </item>
+    <item android:state_enabled="false">
+        <shape android:shape="rectangle">
+            <solid android:color="#FF333333" />
+            <corners android:radius="28dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:startColor="#FF4CBAF1" android:endColor="#FF339AFB" android:angle="0" />
+            <corners android:radius="28dp" />
+        </shape>
+    </item>
+</selector>

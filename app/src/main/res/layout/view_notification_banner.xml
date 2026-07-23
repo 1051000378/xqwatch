@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 通知横幅（Activity 层，所有页面之上） -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/bannerRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#E80A84FF"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="24dp"
+    android:paddingTop="20dp"
+    android:paddingEnd="24dp"
+    android:paddingBottom="16dp">
+
+    <!-- 主文字："有 N 条新任务" -->
+    <TextView
+        android:id="@+id/tvBannerText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="有 1 条新任务"
+        android:textColor="#FFFFFFFF"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <!-- 提示文字："点击查看 · 8s" -->
+    <TextView
+        android:id="@+id/tvBannerHint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="点击查看 · 10s"
+        android:textColor="#99FFFFFF"
+        android:textSize="14sp" />
+
+</LinearLayout>

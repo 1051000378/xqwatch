@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 操作指引块：橙色半透明背景 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#21FFB340" />
+    <corners android:radius="11dp" />
+</shape>

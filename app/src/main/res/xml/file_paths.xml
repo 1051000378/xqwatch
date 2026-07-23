@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FileProvider 路径配置（用于 OTA APK 安装） -->
+<paths>
+    <external-files-path name="apk" path="." />
+</paths>

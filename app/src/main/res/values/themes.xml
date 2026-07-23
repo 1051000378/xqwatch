@@ -1,0 +1,29 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- 应用主题：黑底全屏、无 ActionBar、无窗口动画 -->
+    <style name="Base.Theme.XqWatch" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- 背景色 -->
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:colorBackground">@color/background</item>
+
+        <!-- 主题色 -->
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+
+        <!-- 全屏（隐藏状态栏/导航栏） -->
+        <item name="android:windowFullscreen">true</item>
+        <item name="windowNoTitle">true</item>
+
+        <!-- 禁用窗口动画（手表性能优先） -->
+        <item name="android:windowAnimationStyle">@null</item>
+
+        <!-- 文字颜色 -->
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_placeholder</item>
+
+        <!-- 固定竖屏 -->
+        <item name="android:screenOrientation">portrait</item>
+    </style>
+
+    <style name="Theme.XqWatch" parent="Base.Theme.XqWatch" />
+</resources>
